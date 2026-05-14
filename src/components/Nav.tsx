@@ -22,7 +22,9 @@ export function Nav() {
         <div className="w-7 h-7 rounded-md bg-gradient-to-br from-primary to-destructive grid place-items-center">
           <Cloud className="w-4 h-4 text-primary-foreground" />
         </div>
-        <span className="font-mono text-xs sm:text-sm font-semibold tracking-tight">kiran<span className="text-primary">.cloud</span></span>
+        <span className="font-mono text-xs sm:text-sm font-semibold tracking-tight">
+          kiran<span className="text-primary">.cloud</span>
+        </span>
       </div>
       <ul className="hidden md:flex items-center gap-5 text-xs font-medium text-muted-foreground">
         {links.map((l) => (
@@ -35,10 +37,20 @@ export function Nav() {
         ))}
       </ul>
       <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-border/50">
-        <a href="https://github.com/kiran-c861" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition">
+        <a
+          href="https://github.com/kiran-c861"
+          target="_blank"
+          rel="noreferrer"
+          className="text-muted-foreground hover:text-foreground transition"
+        >
           <Github className="w-4 h-4" />
         </a>
-        <a href="https://linkedin.com/in/kiran-c-568119291" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition">
+        <a
+          href="https://linkedin.com/in/kiran-c-568119291"
+          target="_blank"
+          rel="noreferrer"
+          className="text-muted-foreground hover:text-foreground transition"
+        >
           <Linkedin className="w-4 h-4" />
         </a>
       </div>

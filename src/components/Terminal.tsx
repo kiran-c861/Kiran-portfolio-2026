@@ -64,7 +64,11 @@ export function Terminal() {
   return (
     <section id="terminal" className="relative py-24 px-6">
       <div className="max-w-5xl mx-auto">
-        <SectionHeader tag="06 // CONSOLE" title="Interactive Terminal" subtitle="Live shell into the kiran.cloud universe. Try: help, skills, projects." />
+        <SectionHeader
+          tag="06 // CONSOLE"
+          title="Interactive Terminal"
+          subtitle="Live shell into the kiran.cloud universe. Try: help, skills, projects."
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -77,16 +81,26 @@ export function Terminal() {
             <span className="w-3 h-3 rounded-full bg-destructive" />
             <span className="w-3 h-3 rounded-full bg-primary" />
             <span className="w-3 h-3 rounded-full bg-emerald-400" />
-            <span className="ml-3 font-mono text-xs text-muted-foreground">kiran@aws:~/portfolio — bash</span>
+            <span className="ml-3 font-mono text-xs text-muted-foreground">
+              kiran@aws:~/portfolio — bash
+            </span>
           </div>
           <div ref={scrollRef} className="p-5 font-mono text-sm h-80 overflow-y-auto space-y-1">
             {lines.map((l, i) => (
               <div key={i} className={l.type === "in" ? "text-foreground" : "text-accent/90"}>
-                {l.type === "in" ? <><span className="text-emerald-400">kiran@aws</span>:<span className="text-primary">~</span>$ {l.text}</> : l.text}
+                {l.type === "in" ? (
+                  <>
+                    <span className="text-emerald-400">kiran@aws</span>:
+                    <span className="text-primary">~</span>$ {l.text}
+                  </>
+                ) : (
+                  l.text
+                )}
               </div>
             ))}
             <form onSubmit={submit} className="flex items-center gap-1 text-foreground">
-              <span className="text-emerald-400">kiran@aws</span>:<span className="text-primary">~</span>$
+              <span className="text-emerald-400">kiran@aws</span>:
+              <span className="text-primary">~</span>$
               <input
                 ref={inputRef}
                 value={input}

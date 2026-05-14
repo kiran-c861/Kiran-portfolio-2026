@@ -28,7 +28,11 @@ export function Skills() {
   return (
     <section id="skills" className="relative py-24 px-6">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader tag="02 // CAPABILITIES" title="Skills Dashboard" subtitle="Live proficiency telemetry across the stack." />
+        <SectionHeader
+          tag="02 // CAPABILITIES"
+          title="Skills Dashboard"
+          subtitle="Live proficiency telemetry across the stack."
+        />
 
         <div className="grid lg:grid-cols-3 gap-6">
           {/* Radar-like orbit */}
@@ -41,7 +45,11 @@ export function Skills() {
             <div className="font-mono text-xs text-accent mb-4">/skill-orbit</div>
             <div className="relative aspect-square max-w-sm mx-auto">
               {[1, 2, 3, 4].map((r) => (
-                <div key={r} className="absolute inset-0 rounded-full border border-accent/15" style={{ inset: `${r * 10}%` }} />
+                <div
+                  key={r}
+                  className="absolute inset-0 rounded-full border border-accent/15"
+                  style={{ inset: `${r * 10}%` }}
+                />
               ))}
               <div className="absolute inset-[40%] rounded-full bg-gradient-to-br from-primary to-destructive grid place-items-center font-mono text-xs font-bold text-primary-foreground glow-aws">
                 CORE
@@ -59,7 +67,7 @@ export function Skills() {
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.05 }}
                     className="absolute -translate-x-1/2 -translate-y-1/2 glass rounded-md px-2 py-1 font-mono text-[10px] hover:bg-accent/20 hover:text-accent transition"
-                    style={{ left: `${x}%`, top: `${y}%` }}
+                    style={{ left: `${x.toFixed(4)}%`, top: `${y.toFixed(4)}%` }}
                   >
                     {s.name}
                   </motion.div>
@@ -117,7 +125,9 @@ function Stat({ value, label, color }: { value: string; label: string; color: st
   return (
     <div className="glass rounded-xl p-5 text-center">
       <div className={`text-3xl font-bold font-mono ${color}`}>{value}</div>
-      <div className="text-xs text-muted-foreground mt-1 uppercase tracking-wider font-mono">{label}</div>
+      <div className="text-xs text-muted-foreground mt-1 uppercase tracking-wider font-mono">
+        {label}
+      </div>
     </div>
   );
 }

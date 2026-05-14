@@ -1,8 +1,7 @@
-@import "tailwindcss" source(none);
-@source "../src";
+@import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -115,32 +114,46 @@
   }
   .grid-bg {
     background-image:
-      linear-gradient(oklch(0.78 0.18 200 / 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(0.78 0.18 200 / 0.08) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(oklch(0.78 0.18 200 / 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.78 0.18 200 / 0.2) 1px, transparent 1px),
+      radial-gradient(circle at 20% 30%, oklch(1 0 0 / 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 80% 70%, oklch(1 0 0 / 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 40% 80%, oklch(1 0 0 / 0.1) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 120px 120px, 150px 150px, 200px 200px;
   }
   .glow-cyan { box-shadow: var(--shadow-glow); }
   .glow-aws { box-shadow: var(--shadow-aws); }
   .glow-purple { box-shadow: var(--shadow-purple); }
   .font-mono { font-family: var(--font-mono); }
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
-  @keyframes pulse-glow {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
-  }
-  @keyframes scan {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100vh); }
-  }
-  @keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
-  }
-  .animate-float { animation: float 6s ease-in-out infinite; }
-  .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-  .animate-blink { animation: blink 1s step-end infinite; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* Hide Lovable badge if injected */
+#lovable-badge, 
+.lovable-badge {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
 }

@@ -1,6 +1,14 @@
 import { motion } from "framer-motion";
 
-export function SectionHeader({ tag, title, subtitle }: { tag: string; title: string; subtitle?: string }) {
+export function SectionHeader({
+  tag,
+  title,
+  subtitle,
+}: {
+  tag: string;
+  title: string;
+  subtitle?: string;
+}) {
   return (
     <div className="mb-12">
       <motion.div

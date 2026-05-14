@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail, ChevronDown, Activity } from "lucide-react";
 import { useEffect, useState, lazy, Suspense } from "react";
 
-const CloudGlobe = lazy(() => import("./CloudGlobe").then(m => ({ default: m.CloudGlobe })));
+const CloudGlobe = lazy(() => import("./CloudGlobe").then((m) => ({ default: m.CloudGlobe })));
 
 const ROLES = ["Cloud Architect", "Full Stack Developer", "AI Enthusiast", "DevOps Engineer"];
 
@@ -12,18 +12,21 @@ function Typer() {
   const [del, setDel] = useState(false);
   useEffect(() => {
     const cur = ROLES[i];
-    const t = setTimeout(() => {
-      if (!del) {
-        setText(cur.slice(0, text.length + 1));
-        if (text.length + 1 === cur.length) setTimeout(() => setDel(true), 1500);
-      } else {
-        setText(cur.slice(0, text.length - 1));
-        if (text.length - 1 === 0) {
-          setDel(false);
-          setI((i + 1) % ROLES.length);
+    const t = setTimeout(
+      () => {
+        if (!del) {
+          setText(cur.slice(0, text.length + 1));
+          if (text.length + 1 === cur.length) setTimeout(() => setDel(true), 1500);
+        } else {
+          setText(cur.slice(0, text.length - 1));
+          if (text.length - 1 === 0) {
+            setDel(false);
+            setI((i + 1) % ROLES.length);
+          }
         }
-      }
-    }, del ? 40 : 80);
+      },
+      del ? 40 : 80,
+    );
     return () => clearTimeout(t);
   }, [text, del, i]);
   return (
@@ -70,7 +73,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="mt-4 text-lg sm:text-xl font-medium h-7"
+            className="mt-4 text-lg sm:text-xl font-medium min-h-[1.75rem]"
           >
             <Typer />
           </motion.div>
@@ -81,8 +84,8 @@ export function Hero() {
             transition={{ delay: 0.5 }}
             className="mt-6 text-base sm:text-lg text-muted-foreground max-w-lg leading-relaxed"
           >
-            Building scalable cloud-powered digital experiences with modern web
-            technologies, automation, and a touch of cinematic engineering.
+            Building scalable cloud-powered digital experiences with modern web technologies,
+            automation, and a touch of cinematic engineering.
           </motion.p>
 
           <motion.div
@@ -91,13 +94,22 @@ export function Hero() {
             transition={{ delay: 0.7 }}
             className="mt-8 flex flex-wrap gap-3"
           >
-            <a href="#projects" className="group inline-flex items-center gap-2 bg-gradient-to-br from-primary to-destructive text-primary-foreground font-semibold px-5 py-3 rounded-lg glow-aws hover:scale-[1.03] transition-transform">
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 bg-gradient-to-br from-primary to-destructive text-primary-foreground font-semibold px-5 py-3 rounded-lg glow-aws hover:scale-[1.03] transition-transform"
+            >
               View Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
             </a>
-            <a href="#contact" className="inline-flex items-center gap-2 glass-strong text-foreground font-semibold px-5 py-3 rounded-lg hover:border-accent transition">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 glass-strong text-foreground font-semibold px-5 py-3 rounded-lg hover:border-accent transition"
+            >
               <Mail className="w-4 h-4" /> Contact Me
             </a>
-            <a href="#" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground font-medium px-5 py-3 rounded-lg transition">
+            <a
+              href="#"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground font-medium px-5 py-3 rounded-lg transition"
+            >
               <Download className="w-4 h-4" /> Resume
             </a>
           </motion.div>
@@ -128,15 +140,25 @@ export function Hero() {
           className="relative h-[420px] sm:h-[520px] lg:h-[600px]"
         >
           <div className="absolute inset-0 bg-gradient-radial from-accent/20 via-transparent to-transparent blur-3xl" />
-          <Suspense fallback={<div className="w-full h-full grid place-items-center text-muted-foreground font-mono text-sm">Initializing cloud mesh…</div>}>
+          <Suspense
+            fallback={
+              <div className="w-full h-full grid place-items-center text-muted-foreground font-mono text-sm">
+                Initializing cloud mesh…
+              </div>
+            }
+          >
             <CloudGlobe />
           </Suspense>
           {/* corner labels */}
           <div className="absolute top-4 left-4 font-mono text-[10px] text-accent/70">
-            REGION: ap-south-1<br />ZONE: 1a · 1b · 1c
+            REGION: ap-south-1
+            <br />
+            ZONE: 1a · 1b · 1c
           </div>
           <div className="absolute bottom-4 right-4 font-mono text-[10px] text-primary/70 text-right">
-            INFRA-MESH-v2.4<br />NODES: 60 · LINKS: 60
+            INFRA-MESH-v2.4
+            <br />
+            NODES: 60 · LINKS: 60
           </div>
         </motion.div>
       </div>
@@ -158,7 +180,9 @@ function Metric({ label, value, color }: { label: string; value: string; color: 
   return (
     <div>
       <div className={`font-mono text-lg font-bold ${color}`}>{value}</div>
-      <div className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">{label}</div>
+      <div className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+        {label}
+      </div>
     </div>
   );
 }

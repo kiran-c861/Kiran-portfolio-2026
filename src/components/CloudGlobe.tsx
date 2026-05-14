@@ -9,9 +9,7 @@ function NetworkLines() {
     for (let i = 0; i < 60; i++) {
       const phi = Math.acos(-1 + (2 * i) / 60);
       const theta = Math.sqrt(60 * Math.PI) * phi;
-      arr.push(
-        new THREE.Vector3().setFromSphericalCoords(2.05, phi, theta)
-      );
+      arr.push(new THREE.Vector3().setFromSphericalCoords(2.05, phi, theta));
     }
     return arr;
   }, []);
@@ -62,12 +60,26 @@ function Globe() {
   );
 }
 
-function FloatingService({ position, color, label }: { position: [number, number, number]; color: string; label: string }) {
+function FloatingService({
+  position,
+  color,
+  label,
+}: {
+  position: [number, number, number];
+  color: string;
+  label: string;
+}) {
   return (
     <Float speed={2} rotationIntensity={1} floatIntensity={1.5}>
       <mesh position={position}>
         <boxGeometry args={[0.4, 0.4, 0.4]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.6} metalness={0.8} roughness={0.2} />
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={0.6}
+          metalness={0.8}
+          roughness={0.2}
+        />
       </mesh>
     </Float>
   );
